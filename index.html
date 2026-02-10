@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Dispensasi SMAN 1 Magetan </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #000080 0%, #000000 50%, #4b0082 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .input-field {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .input-field:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #a855f7;
+            outline: none;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+        }
+        .submit-btn {
+            background: linear-gradient(90deg, #1e3a8a, #4b0082);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(168, 85, 247, 0.4);
+        }
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        select option {
+            background: #1a1a1a;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="w-full max-w-lg glass-morphism p-8 md:p-10">
+        <div class="text-center mb-8">
+            <img src="https://smasa-magetan.sch.id/wp-content/uploads/2023/06/LOGO-SMA-NEGERI-1-MAGETAN-258x300.png" 
+                 alt="Logo SMASA Magetan" 
+                 class="w-24 mx-auto mb-4 drop-shadow-lg">
+            <h1 class="text-2xl md:text-3xl font-bold text-white mb-1">Form Dispensasi</h1>
+            <p class="text-purple-300 text-sm font-medium">SMAN 1 Magetan - FORDISMA</p>
+        </div>
+
+        <form id="dispensasiForm" class="space-y-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-white text-sm font-semibold mb-2">Nama Lengkap</label>
+                    <input type="text" id="nama" required placeholder="Nama" class="w-full px-4 py-3 rounded-xl input-field">
+                </div>
+                <div>
+                    <label class="block text-white text-sm font-semibold mb-2">No. Absen</label>
+                    <input type="number" id="absen" required placeholder="Absen" class="w-full px-4 py-3 rounded-xl input-field">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-white text-sm font-semibold mb-2">Kelas</label>
+                    <input type="text" id="kelas" required placeholder="Contoh: XII-8" class="w-full px-4 py-3 rounded-xl input-field">
+                </div>
+                <div>
+                    <label class="block text-white text-sm font-semibold mb-2">No. WhatsApp</label>
+                    <input type="tel" id="wa" required placeholder="08xxxxxxxxxx" class="w-full px-4 py-3 rounded-xl input-field">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-white text-sm font-semibold mb-2">Tempat Dispensasi</label>
+                <input type="text" id="tempat" required placeholder="Contoh: Perpustakaan, Lapangan, dll." class="w-full px-4 py-3 rounded-xl input-field">
+            </div>
+
+            <div>
+                <label class="block text-white text-sm font-semibold mb-2">Waktu (Jam Ke- / Pukul)</label>
+                <input type="text" id="waktu" required placeholder="Contoh: Jam 1-4 atau 07.00-10.00" class="w-full px-4 py-3 rounded-xl input-field">
+            </div>
+
+            <div>
+                <label class="block text-white text-sm font-semibold mb-2">Keperluan / Keterangan</label>
+                <textarea id="keperluan" required rows="3" placeholder="Alasan dispensasi..." class="w-full px-4 py-3 rounded-xl input-field resize-none"></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn" class="w-full py-4 mt-4 rounded-xl text-white font-bold text-lg submit-btn">
+                Kirim Data
+            </button>
+        </form>
+        <div id="messageBox" class="hidden mt-6 p-4 rounded-xl text-center text-white font-medium"></div>
+    </div>
+
+    <script>
+        // GANTI URL DI BAWAH INI dengan URL Web App dari Google Apps Script kamu
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby_djA54y2UBOD-nlrjBBcgKHRLpOSCFTHXKZLCCYldSgWxFeoTqN3Xzr-EcHnQsvfB/exec';
+
+        document.getElementById('dispensasiForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const messageBox = document.getElementById('messageBox');
+            
+            const formData = {
+                nama: document.getElementById('nama').value,
+                absen: document.getElementById('absen').value,
+                kelas: document.getElementById('kelas').value,
+                wa: document.getElementById('wa').value,
+                tempat: document.getElementById('tempat').value,
+                waktu: document.getElementById('waktu').value,
+                ket: document.getElementById('keperluan').value
+            };
+
+            btn.disabled = true;
+            btn.innerText = 'Mengirim...';
+
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
+            })
+            .then(() => {
+                messageBox.classList.remove('hidden', 'bg-red-500/50');
+                messageBox.classList.add('bg-green-500/50');
+                messageBox.innerText = "Berhasil! Data dispensasi " + formData.nama + " telah tercatat.";
+                document.getElementById('dispensasiForm').reset();
+                // Set default value lagi setelah reset
+                document.getElementById('kelas').value = "XII-8";
+            })
+            .catch(() => {
+                messageBox.classList.remove('hidden');
+                messageBox.classList.add('bg-red-500/50');
+                messageBox.innerText = "Error! Cek koneksi.";
+            })
+            .finally(() => {
+                btn.disabled = false;
+                btn.innerText = 'Kirim Data';
+            });
+        });
+    </script>
+</body>
+</html>
